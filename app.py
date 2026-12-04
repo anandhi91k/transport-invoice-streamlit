@@ -753,6 +753,7 @@ if submitted:
         "company_name": company_name,
         "company_address": company_address,
         "company_mobile": company_mobile,
+        "company_mail":company_mail,
         "bill_title": bill_title,
         "invoice_no": invoice_no,
         "invoice_date": invoice_date,
