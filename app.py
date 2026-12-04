@@ -358,32 +358,54 @@ def make_pdf(data):
 
     story.extend([total_table, Spacer(1, 12)])
 
-    # Bank details
-    bank_lines = [
-        ("Bank Name", data["bank"]),
-        ("Account Name", data["account_name"]),
-        ("Account Number", data["account_number"]),
-        ("IFSC", data["ifsc"]),
-        ("Branch", data["branch"]),
-        ("UPI ID", data["upi"])
-    ]
-
-    filled_bank_lines = [
-        f"<b>{label}:</b> {escape(str(value))}"
-        for label, value in bank_lines
-        if str(value).strip()
-    ]
-
+    # Bank details: PAN is shown as the final column; UPI is removed.
     story.append(Paragraph("<b>Bank Details</b>", body))
 
-    if filled_bank_lines:
-        story.append(
-            Paragraph("<br/>".join(filled_bank_lines), body)
-        )
-    else:
-        story.append(
-            Paragraph("Bank details will be added later.", body)
-        )
+    bank_headers = [
+        "Bank Name", "Account Name", "Account Number", "IFSC Code", "PAN Number"
+    ]
+    bank_values = [
+        data.get("bank", ""),
+        data.get("account_name", ""),
+        data.get("account_number", ""),
+        data.get("ifsc", ""),
+        data.get("pan", "")
+    ]
+
+    bank_cell_style = ParagraphStyle(
+        "BankCell",
+        parent=body,
+        fontSize=6.5,
+        leading=8,
+        wordWrap="CJK",
+        splitLongWords=1
+    )
+    bank_table = Table(
+        [
+            [Paragraph(f"<b>{escape(label)}</b>", bank_cell_style)
+             for label in bank_headers],
+            [Paragraph(escape(str(value or "")), bank_cell_style)
+             for value in bank_values]
+        ],
+        colWidths=[29 * mm, 32 * mm, 38 * mm, 30 * mm, 37 * mm]
+    )
+    bank_table.setStyle(TableStyle([
+        ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#9AA9BC")),
+        ("BACKGROUND", (0, 0), (-1, 0), pale),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("ALIGN", (0, 0), (-1, -1), "LEFT"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 4),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+        ("TOPPADDING", (0, 0), (-1, -1), 5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 5)
+    ]))
+    story.append(bank_table)
+
+    if str(data.get("branch", "")).strip():
+        story.append(Spacer(1, 3))
+        story.append(Paragraph(
+            f"<b>Branch:</b> {escape(str(data.get('branch', '')))}", body
+        ))
 
     story.append(Spacer(1, 18))
 
@@ -674,10 +696,12 @@ with col_b:
         value="SULUR"
     )
 
-    upi = st.text_input(
-        "UPI ID (optional)",
-        value=""
-    )
+    pan = st.text_input(
+        "PAN number",
+        value="",
+        max_chars=10,
+        help="Enter the company's PAN number."
+    ).strip().upper()
 
 
 # ------------------------- TERMS -------------------------
@@ -743,7 +767,7 @@ if submitted:
         "account_number": account_number,
         "ifsc": ifsc,
         "branch": branch,
-        "upi": upi,
+        "pan": pan,
         "terms": terms
     }
 
