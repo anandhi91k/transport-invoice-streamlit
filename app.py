@@ -178,7 +178,8 @@ def make_pdf(data):
 
         Paragraph(
             f"{escape(data['company_address'])}<br/>"
-            f"Mobile: {escape(data['company_mobile'])}",
+            f"Mobile: {escape(data['company_mobile'])}<br/>"
+            f"Email: {escape(data.get('company_mail', ''))}",
             body
         ),
 
@@ -228,7 +229,8 @@ def make_pdf(data):
             Paragraph(
                 f"<b>{escape(data['company_name'])}</b><br/>"
                 f"{escape(data['company_address'])}<br/>"
-                f"Mobile: {escape(data['company_mobile'])}",
+                f"Mobile: {escape(data['company_mobile'])}<br/>"
+                f"Email: {escape(data.get('company_mail', ''))}",
                 body
             ),
             Paragraph(
