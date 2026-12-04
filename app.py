@@ -705,8 +705,7 @@ with col_b:
 terms = st.text_area(
     "Terms and conditions (one per line)",
     "Goods transported at owner's risk as per standard carriage terms.\n"
-    "Subject to Sulur / Coimbatore jurisdiction only."
-)
+ )
 
 
 # ------------------------- GENERATE INVOICE -------------------------
