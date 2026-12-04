@@ -525,7 +525,7 @@ with left:
         "Company mobile number",
         DEFAULT_COMPANY_MOBILE
     )
-     company_mail = st.text_input(
+    company_mail = st.text_input(
         "Company email id",
         DEFAULT_COMPANY_MAIL
     )
