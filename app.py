@@ -362,10 +362,12 @@ def make_pdf(data):
     story.append(Paragraph("<b>Bank Details</b>", body))
 
     bank_headers = [
-        "Bank Name", "Account Name", "Account Number", "IFSC Code", "PAN Number"
+        "Bank Name", "Branch", "Account Name", "Account Number",
+        "IFSC Code", "PAN Number"
     ]
     bank_values = [
         data.get("bank", ""),
+        data.get("branch", ""),
         data.get("account_name", ""),
         data.get("account_number", ""),
         data.get("ifsc", ""),
@@ -387,7 +389,7 @@ def make_pdf(data):
             [Paragraph(escape(str(value or "")), bank_cell_style)
              for value in bank_values]
         ],
-        colWidths=[29 * mm, 32 * mm, 38 * mm, 30 * mm, 37 * mm]
+        colWidths=[26 * mm, 22 * mm, 28 * mm, 34 * mm, 26 * mm, 30 * mm]
     )
     bank_table.setStyle(TableStyle([
         ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#9AA9BC")),
@@ -400,12 +402,6 @@ def make_pdf(data):
         ("BOTTOMPADDING", (0, 0), (-1, -1), 5)
     ]))
     story.append(bank_table)
-
-    if str(data.get("branch", "")).strip():
-        story.append(Spacer(1, 3))
-        story.append(Paragraph(
-            f"<b>Branch:</b> {escape(str(data.get('branch', '')))}", body
-        ))
 
     story.append(Spacer(1, 18))
 
